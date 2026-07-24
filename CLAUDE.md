@@ -9,7 +9,8 @@ A browser-based Pong game with a space-invaders aesthetic, featuring fully anima
 | `index.html` | Main game file — canvas, scoreboard, all game JS inline |
 | `cutscenes.css` | All cutscene styles and keyframes (intro + defeat, shared keyframes) |
 | `cutscenes.js` | Cutscene controllers — `.defeat` / `.victory` + shared audio helpers |
-| `warrior-select.css` / `warrior-select.js` | Warrior selection screen |
+| `warriors.js` | Warrior roster — stats, lore, colours, per-warrior `fire(ctx)` SFX |
+| `warrior-select.css` / `warrior-select.js` | Warrior selection screen + VS screen |
 | `defeat-preview.html` | Standalone preview — instantiates `Cutscenes.defeat.show()` |
 | `victory-preview.html` | Standalone preview — instantiates `Cutscenes.victory.show()` |
 | `dragon-studio-nuclear-explosion-386181.mp3` | Explosion sound, preloaded by `Cutscenes.init()` |
@@ -38,12 +39,28 @@ All cutscene styling lives in `cutscenes.css`, all controllers in `cutscenes.js`
 
 **Never duplicate shared keyframes** — `hov1/hov2/hov3` and `iIn-*` are reused across all cutscenes.
 
+**`index.html` must not re-declare cutscene CSS.** It previously carried a stale
+copy of the whole narrative block (positions, fly-ins, shared keyframes). Because
+the inline `<style>` comes after the `cutscenes.css` `<link>`, that copy silently
+won — and its drifted invader positions broke the intro↔defeat alignment below.
+`neonColorCycle` is the sole exception and stays in `index.html`.
+
 #### `cutscenes.js` API
 
 ```js
-Cutscenes.init(audioCtx)        // hand over the game's AudioContext; preloads explosion MP3
-Cutscenes.defeat.show()         // play earth-destruction; .hide(), .isVisible()
-Cutscenes.victory.show(onDone)  // placeholder — not yet implemented
+Cutscenes.init(audioCtx)          // hand over the game's AudioContext; preloads explosion MP3
+Cutscenes.defeat.show(delayMs=0)  // play earth-destruction; .hide(), .isVisible()
+Cutscenes.victory.show(delayMs=0) // planets welcome Earth;    .hide(), .isVisible()
+```
+
+`delayMs` waits before mounting; `hide()` also cancels a pending delayed `show()`.
+
+#### `warrior-select.js` API
+
+```js
+WarriorSelect.init(audioCtx)
+WarriorSelect.show(onDone)      // onDone({ earth, alien }) fires after the VS screen
+WarriorSelect.hide()            // cancel/teardown; .isVisible()
 ```
 
 The narrative intro is driven entirely by `startNarrative()` / `typeStory()` / `skipStory()` in `index.html`; `Cutscenes` has no intro module.

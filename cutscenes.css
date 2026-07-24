@@ -76,7 +76,11 @@
 }
 #narrative-lines p       { margin: 0; min-height: 2.1em; }
 #narrative-lines p.hl    { letter-spacing: 2px; font-size: 19px; animation: neonColorCycle 4s linear infinite; }
+/* A `sameLine` continuation ("DEFEAT — and Earth is erased...") is a <span>
+   inside the .hl paragraph — hold it at body styling, not headline neon. */
+#narrative-lines p.hl span { animation: none; color: #bbb; font-size: 17px; letter-spacing: 1px; }
 #narrative-lines p.alien { font-family: 'Orbitron', monospace; font-size: 23px; letter-spacing: 2px; animation: neonColorCycle 4s linear infinite; }
+#narrative-lines p:not(.alien) + p.alien { margin-top: 1.05em; }
 
 #narrative-prompt {
   margin-top: 52px;
