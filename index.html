@@ -120,7 +120,10 @@
     }
     #canvas-wrapper { width: 884px; height: 554px; flex-shrink: 0; }
     #scrawl-canvas  { position: absolute; top: -14px; left: -14px; pointer-events: none; z-index: 4; }
-    canvas { border: 2px solid #555; cursor: none; }
+    /* Scoped to the play field only. As a bare `canvas` rule this also framed
+       #scrawl-canvas (a stray rectangle 14px outside the game area) and
+       #star-canvas (2px wider than the viewport). */
+    #c { border: 2px solid #555; cursor: none; }
     #now-playing-center {
       flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
@@ -288,97 +291,10 @@
       83%  { color: #c8f; text-shadow: 0 0 2px #fff, 0 0 8px #80f, 0 0 22px rgba(150,0,255,0.6); }
       100% { color: #f88; text-shadow: 0 0 2px #fff, 0 0 8px #f44, 0 0 22px rgba(255,50,50,0.6); }
     }
-    #narrative-screen {
-      position: fixed; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      z-index: 100; background: transparent;
-    }
-    #narrative-screen.hidden { display: none; }
-    /* Animation sits at a fixed absolute position just above center, behind the text */
-    #narrative-anim {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -56%);
-      width: 500px; height: 330px;
-      pointer-events: none;
-    }
-    /* Text layer floats on top with dark backdrop for legibility */
-    #narrative-content {
-      position: relative; z-index: 1;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      background: transparent;
-      transition: background 0.6s ease;
-      padding: 28px 52px;
-      border-radius: 10px;
-    }
-    .nem { display: block; line-height: 1; }
-    .earth-em { font-size: 110px; }
-    .other-em { font-size: 40px; }
-    /* Resting positions within 500×330 container */
-    #nw-earth { position: absolute; left: calc(50% - 55px); top: 110px; }
-    #nw-i1    { position: absolute; left: calc(50% - 20px);  top: 4px;   }
-    #nw-i2    { position: absolute; left: calc(50% - 200px); top: 22px;  }
-    #nw-i3    { position: absolute; left: calc(50% + 118px); top: 16px;  }
-    #nw-i4    { position: absolute; left: calc(50% - 225px); top: 148px; }
-    #nw-i5    { position: absolute; left: calc(50% + 145px); top: 148px; }
-    #nw-i6    { position: absolute; left: calc(50% - 115px); top: 265px; }
-    #nw-i7    { position: absolute; left: calc(50% + 72px);  top: 268px; }
-    /* Fly-in */
-    #nw-earth { animation: earthIn 0.9s ease-out 0.2s both; }
-    #nw-i1    { animation: iIn-t  1.2s cubic-bezier(0.1,0.85,0.3,1) 0.5s both; }
-    #nw-i2    { animation: iIn-tl 1.2s cubic-bezier(0.1,0.85,0.3,1) 0.8s both; }
-    #nw-i3    { animation: iIn-tr 1.2s cubic-bezier(0.1,0.85,0.3,1) 1.1s both; }
-    #nw-i4    { animation: iIn-l  1.2s cubic-bezier(0.1,0.85,0.3,1) 1.4s both; }
-    #nw-i5    { animation: iIn-r  1.2s cubic-bezier(0.1,0.85,0.3,1) 1.7s both; }
-    #nw-i6    { animation: iIn-bl 1.2s cubic-bezier(0.1,0.85,0.3,1) 2.0s both; }
-    #nw-i7    { animation: iIn-br 1.2s cubic-bezier(0.1,0.85,0.3,1) 2.3s both; }
-    /* Hover (inner emoji, starts after fly-in completes) */
-    .i1-hv { animation: hov1 2.2s ease-in-out 1.7s infinite; }
-    .i2-hv { animation: hov3 2.8s ease-in-out 2.0s infinite; }
-    .i3-hv { animation: hov2 2.5s ease-in-out 2.3s infinite; }
-    .i4-hv { animation: hov3 3.0s ease-in-out 2.6s infinite; }
-    .i5-hv { animation: hov1 2.4s ease-in-out 2.9s infinite; }
-    .i6-hv { animation: hov2 2.7s ease-in-out 3.2s infinite; }
-    .i7-hv { animation: hov3 2.3s ease-in-out 3.5s infinite; }
-    @keyframes earthIn {
-      from { transform: scale(0.3); opacity: 0; }
-      to   { transform: scale(1);   opacity: 1; }
-    }
-    @keyframes iIn-t  { from { transform: translate(0,-550px) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-tl { from { transform: translate(-750px,-300px) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-tr { from { transform: translate(750px,-250px) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-l  { from { transform: translate(-750px,0) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-r  { from { transform: translate(750px,0) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-bl { from { transform: translate(-650px,400px) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes iIn-br { from { transform: translate(650px,400px) scale(0.2); opacity:0; } to { transform:none; opacity:1; } }
-    @keyframes hov1 { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-13px) rotate(4deg); } }
-    @keyframes hov2 { 0%,100% { transform: translateY(0) rotate(3deg); } 45% { transform: translateY(-15px) rotate(-3deg); } }
-    @keyframes hov3 { 0%,100% { transform: translateY(-5px) rotate(-2deg); } 55% { transform: translateY(8px) rotate(2deg); } }
-    #narrative-lines {
-      max-width: 620px; text-align: center;
-      font-family: 'Courier New', monospace;
-      font-size: 17px; color: #bbb;
-      line-height: 2.1; letter-spacing: 1px;
-    }
-    #narrative-lines p { margin: 0; min-height: 2.1em; }
-    #narrative-lines p.hl    { letter-spacing: 2px; font-size: 19px; animation: neonColorCycle 4s linear infinite; }
-    #narrative-lines p.hl span { animation: none; color: #bbb; font-size: 17px; letter-spacing: 1px; }
-    #narrative-lines p.alien { font-family: 'Orbitron', monospace; font-size: 23px; letter-spacing: 2px; animation: neonColorCycle 4s linear infinite; }
-    #narrative-lines p:not(.alien) + p.alien { margin-top: 1.05em; }
-    #narrative-prompt {
-      margin-top: 52px;
-      font-family: 'Courier New', monospace;
-      font-size: 13px; letter-spacing: 4px;
-      color: rgba(255,255,255,0.4);
-      visibility: hidden;
-      animation: splashBlink 1.5s ease-in-out infinite;
-    }
-    @keyframes splashBlink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.25; }
-    }
+    /* Narrative-screen styling, the shared cutscene keyframes (earthIn, iIn-*,
+       hov1/2/3, splashBlink) and the intro invader positions all live in
+       cutscenes.css — do not re-declare them here. Only neonColorCycle above
+       stays local, because cutscenes.css references it. */
     #star-canvas {
       position: fixed; inset: 0; z-index: 100;
       background: #05050f; pointer-events: none;
@@ -617,8 +533,6 @@
     const frenzyOverlay = document.getElementById('frenzy-overlay');
     let activeBg = bgA;
 
-    function applyNextBackground() {} // no-op stub — resetGame calls this safely
-
     function restartZoom(el) {
       el.style.animation = 'none';
       el.offsetHeight; // force reflow so the browser resets the animation
@@ -648,10 +562,12 @@
       }, BG_CYCLE_MS);
     }
 
-    const LOCAL_BG_COUNT = 105; // update if you add or remove images
+    // Highest background_N.jpg to probe. Filenames are sparse (there are gaps),
+    // so this is an upper bound, not a count — misses just 404 and are skipped.
+    const LOCAL_BG_MAX = 160;
 
     function loadLocalImages() {
-      const candidates = Array.from({ length: LOCAL_BG_COUNT },
+      const candidates = Array.from({ length: LOCAL_BG_MAX },
                                     (_, i) => `backgrounds/background_${i + 1}.jpg`);
       let remaining = candidates.length;
       const loaded = [];
@@ -1319,22 +1235,32 @@
     ];
     const frenzyTrackMeta = { name: 'Pyromania', id: 2921 };
 
+    const MUSIC_VOLUME = 0.5;
+
     const audio = new Audio();
-    audio.volume = 0.5;
     let fadeInTimer = null;
     let isMuted = false;
-    let muteVolume = 0.5;
+    // Desired music level, tracked separately from audio.volume so a fade can
+    // run while muted without un-muting. audio.volume is only ever written
+    // through applyMusicVolume().
+    let musicVolume = MUSIC_VOLUME;
+
+    function applyMusicVolume() {
+      audio.volume = isMuted ? 0 : musicVolume;
+    }
+    applyMusicVolume();
 
     function fadeInMusic() {
-      if (fadeInTimer) clearInterval(fadeInTimer);
-      audio.volume = 0;
-      const targetVol = 0.5;
+      if (fadeInTimer) clearTimeout(fadeInTimer);
+      musicVolume = 0;
+      applyMusicVolume();
       const dur = 500; // 500ms
       const startTime = performance.now();
       const step = () => {
         const elapsed = performance.now() - startTime;
         const progress = Math.min(1, elapsed / dur);
-        audio.volume = progress * targetVol;
+        musicVolume = progress * MUSIC_VOLUME;
+        applyMusicVolume();
         if (progress < 1) fadeInTimer = setTimeout(step, 16);
       };
       fadeInTimer = setTimeout(step, 16);
@@ -1395,12 +1321,7 @@
 
     function toggleMute() {
       isMuted = !isMuted;
-      if (isMuted) {
-        muteVolume = audio.volume;
-        audio.volume = 0;
-      } else {
-        audio.volume = muteVolume;
-      }
+      applyMusicVolume();
     }
 
     function syncMusicToState() {
@@ -1698,8 +1619,10 @@
       // Mute toggle: 5 or Numpad5
       if (e.key === '5' || e.code === 'Numpad5') toggleMute();
 
-      // Dev shortcuts: V = victory cutscene, D = defeat cutscene
-      if (e.key === 'V' || e.key === 'D') {
+      // Dev shortcuts: V = victory cutscene, D = defeat cutscene.
+      // Gated to non-match states — 'D' is also the shoot key, so during a
+      // rally Shift+D would otherwise end the match instantly.
+      if ((e.key === 'V' || e.key === 'D') && state !== 'playing' && state !== 'paused') {
         clearTimeout(storyTimer);
         startScreen.classList.add('hidden');
         narrativeScreen.classList.add('hidden');
@@ -1727,7 +1650,6 @@
     // ─── Game logic ───────────────────────────────────────────────────────────
     function resetGame() {
       stopShieldSound(); stopChargingSound(); shieldIsOn = false; shieldEndTime = 0; shieldReadyTime = 0;
-      applyNextBackground();
       player.score = 0; ai.score = 0;
       document.getElementById('score-player').textContent = 0;
       document.getElementById('score-ai').textContent = 0;
@@ -1845,9 +1767,6 @@
       }
     }
 
-    const e_num8 = () => codeKeys['Numpad8'];
-    const e_num2 = () => codeKeys['Numpad2'];
-
     window._updatePlayer = function() {
       const kUp   = keys['ArrowUp']   || keys['w'] || keys['W'] || codeKeys['Numpad8'];
       const kDown = keys['ArrowDown'] || keys['s'] || keys['S'] || codeKeys['Numpad2'];
@@ -1885,6 +1804,11 @@
     }
 
     function firePlayerBullet(chargeLevel) {
+      // Always kill the charge drone first: releasing the key during cooldown
+      // still ends the charge, and an early return here would leave the
+      // oscillator sustaining until the next successful shot.
+      stopChargingSound();
+
       const now = performance.now();
       const cooldown = SHOT_COOLDOWN * statMul(player.rate, 1.6, 0.5);
       if (now - lastPlayerShot < cooldown) return;
@@ -1906,9 +1830,8 @@
         });
       };
 
-      // Audio: stop charging sound and play release sound correlated to charge level.
-      // If the player has a chosen warrior, use its signature fire SFX instead.
-      stopChargingSound();
+      // Audio: play the release sound correlated to charge level. If the player
+      // has a chosen warrior, use its signature fire SFX instead.
       if (player.fireSfx) player.fireSfx(audioCtx);
       else                playChargeFireSound(chargeLevel);
 
@@ -2397,9 +2320,11 @@
     }
 
     function drawBall() {
-      // Afterimage trail — always on, independent of Rainbow Frenzy
+      // Afterimage trail — always on, independent of Rainbow Frenzy.
+      // Only spawn while the ball is actually moving, otherwise a pause or the
+      // win screen stacks 60 afterimages/sec on one spot.
       const color = ballHeatColor();
-      afterimageTrails.push({ x: ball.x, y: ball.y, life: 15, maxLife: 15 });
+      if (state === 'playing') afterimageTrails.push({ x: ball.x, y: ball.y, life: 15, maxLife: 15 });
       for (let i = afterimageTrails.length - 1; i >= 0; i--) {
         const t = afterimageTrails[i];
         ctx.globalAlpha = (t.life / t.maxLife) * 0.4;
@@ -2445,14 +2370,21 @@
 
       if (!trailActive || state === 'win' || state === 'idle') {
         countdown.style.visibility = 'hidden';
+        countdown.innerHTML = '';
       } else {
         const remaining = state === 'paused' ? trailPausedRemaining : trailEndTime - performance.now();
         const secs = Math.max(0, Math.ceil(remaining / 1000));
         countdown.style.visibility = 'visible';
-        const frenzyChars = '✦ RAINBOW FRENZY ✦'.split('').map((ch, i) =>
-          `<span class="rainbow-char" style="animation-delay:-${(i * 0.1).toFixed(1)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
-        ).join('');
-        countdown.innerHTML = `<div class="rainbow-text">${frenzyChars}</div><div style="text-align:center">🌈⚡ <span style="font-size:28px">${secs}s</span> ⚡🌈</div>`;
+        // Build the banner once per frenzy, then only rewrite the seconds.
+        // Re-creating the .rainbow-char spans every frame restarted their CSS
+        // animations each tick, freezing the colour cycle in place.
+        if (!countdown.querySelector('.frenzy-secs')) {
+          const frenzyChars = '✦ RAINBOW FRENZY ✦'.split('').map((ch, i) =>
+            `<span class="rainbow-char" style="animation-delay:-${(i * 0.1).toFixed(1)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
+          ).join('');
+          countdown.innerHTML = `<div class="rainbow-text">${frenzyChars}</div><div style="text-align:center">🌈⚡ <span class="frenzy-secs" style="font-size:28px"></span> ⚡🌈</div>`;
+        }
+        countdown.querySelector('.frenzy-secs').textContent = `${secs}s`;
       }
 
       // Rally counter — hidden during frenzy, hidden at 0, hidden on idle/win

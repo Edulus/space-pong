@@ -215,8 +215,6 @@ window.Cutscenes = (function () {
 
   // ─── Magical reveal sound (victory — friends fade in) ─────────────────────
 
-  function semitones(n) { return Math.pow(2, n / 12); }
-
   function playHarp() {
     if (!ctx || ctx.state === 'suspended') return;
     const notes = [261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
