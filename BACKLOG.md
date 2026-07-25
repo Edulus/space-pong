@@ -100,6 +100,15 @@ which is modifier-independent.
 
 ---
 
+## Housekeeping
+
+- **Delete the stray `main` branch** — tracked in
+  [#3](https://github.com/Edulus/space-pong/issues/3). `master` is the default
+  and the branch actually in use; `main` is a leftover sitting 6 commits behind,
+  and is a strict ancestor of `master` with 0 unique commits, so nothing is lost.
+  Needs a human: ref deletion is blocked in the Claude Code sandbox (hard 403
+  from the git proxy). One command: `git push origin --delete main`.
+
 ## Explicitly not worth doing
 
 - **The ~33 background `404`s on load.** `loadLocalImages()` probes
