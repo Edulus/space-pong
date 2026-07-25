@@ -16,6 +16,7 @@ A browser-based Pong game with a space-invaders aesthetic, featuring fully anima
 | `dragon-studio-nuclear-explosion-386181.mp3` | Explosion sound, preloaded by `Cutscenes.init()` |
 | `backgrounds/` | Background image assets (`background_N.jpg`) — numbering is **sparse** and currently runs to 160; bump `LOCAL_BG_MAX` in `index.html` when adding higher-numbered files or they will never load |
 | `ARCHIVE/` | Stale files preserved for reference (not loaded by the game) |
+| `BACKLOG.md` | Known-but-unfixed items with the investigation notes behind each — read before starting new work |
 
 ## Architecture
 
